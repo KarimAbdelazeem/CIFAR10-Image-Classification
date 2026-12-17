@@ -1,0 +1,24 @@
+Final testing images: 8000
+Accuracy: 54.09%
+Precision: 53.17%
+Recall: 54.09%
+F1-score: 53.16%
+Correct predictions: 4327
+Incorrect predictions: 3673
+
+              precision    recall  f1-score   support
+
+    Airplane       0.61      0.60      0.61       800
+  Automobile       0.64      0.73      0.68       800
+        Bird       0.48      0.38      0.42       800
+         Cat       0.42      0.23      0.29       800
+        Deer       0.44      0.45      0.44       800
+         Dog       0.45      0.45      0.45       800
+        Frog       0.57      0.66      0.61       800
+       Horse       0.51      0.57      0.54       800
+        Ship       0.62      0.67      0.65       800
+       Truck       0.58      0.67      0.62       800
+
+    accuracy                           0.54      8000
+   macro avg       0.53      0.54      0.53      8000
+weighted avg       0.53      0.54      0.53      8000

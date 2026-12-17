@@ -1,0 +1,18 @@
+{'svm__C': 1, 'svm__gamma': 'scale'}
+Accuracy: 34.15%
+              precision    recall  f1-score   support
+
+    Airplane       0.39      0.50      0.44       200
+  Automobile       0.36      0.45      0.40       200
+        Bird       0.22      0.14      0.18       200
+         Cat       0.22      0.14      0.17       200
+        Deer       0.31      0.34      0.32       200
+         Dog       0.32      0.32      0.32       200
+        Frog       0.40      0.44      0.42       200
+       Horse       0.39      0.40      0.39       200
+        Ship       0.36      0.35      0.36       200
+       Truck       0.33      0.34      0.33       200
+
+    accuracy                           0.34      2000
+   macro avg       0.33      0.34      0.33      2000
+weighted avg       0.33      0.34      0.33      2000

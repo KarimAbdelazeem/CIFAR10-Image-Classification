@@ -1,0 +1,22 @@
+Linear SVM C=1: 53.80%
+Linear SVM C=10: 53.30%
+RBF SVM C=1: 52.75%
+RBF SVM C=10: 53.05%
+
+Best model: Linear SVM C=1
+              precision    recall  f1-score   support
+
+    Airplane       0.61      0.58      0.59       200
+  Automobile       0.63      0.73      0.67       200
+        Bird       0.49      0.41      0.44       200
+         Cat       0.37      0.20      0.26       200
+        Deer       0.41      0.42      0.42       200
+         Dog       0.45      0.43      0.44       200
+        Frog       0.57      0.68      0.62       200
+       Horse       0.53      0.61      0.57       200
+        Ship       0.59      0.66      0.62       200
+       Truck       0.63      0.67      0.65       200
+
+    accuracy                           0.54      2000
+   macro avg       0.53      0.54      0.53      2000
+weighted avg       0.53      0.54      0.53      2000

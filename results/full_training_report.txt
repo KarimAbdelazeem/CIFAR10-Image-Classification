@@ -1,0 +1,18 @@
+Best C: 2
+Validation accuracy: 54.40%
+              precision    recall  f1-score   support
+
+    Airplane       0.63      0.58      0.60       200
+  Automobile       0.65      0.77      0.70       200
+        Bird       0.51      0.35      0.42       200
+         Cat       0.34      0.21      0.26       200
+        Deer       0.41      0.39      0.40       200
+         Dog       0.44      0.46      0.45       200
+        Frog       0.57      0.69      0.63       200
+       Horse       0.51      0.60      0.55       200
+        Ship       0.59      0.69      0.64       200
+       Truck       0.66      0.69      0.68       200
+
+    accuracy                           0.54      2000
+   macro avg       0.53      0.54      0.53      2000
+weighted avg       0.53      0.54      0.53      2000

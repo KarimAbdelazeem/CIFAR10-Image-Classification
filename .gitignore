@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+.venv_surf/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset
+dataset/
+*.tar.gz
+*.7z
+
+# Large feature files
+results/bovw_features.npz
+results/spatial_features.npz
+results/dense_features.npz
+results/full_features.npz
+
+# Private settings
+.env
+.streamlit/secrets.toml
+.vscode/
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+# Large experimental model
+models/spatial_svm.pkl
