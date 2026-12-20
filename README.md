@@ -255,8 +255,8 @@ CIFAR10_Project/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/KarimAbdelazeem/CIFAR10-SIFT-BoVW-SVM.git
-cd CIFAR10-SIFT-BoVW-SVM
+git clone https://github.com/KarimAbdelazeem/CIFAR10-Image-Classification.git
+cd CIFAR10-Image-Classification
 ```
 
 ### 2. Create a Virtual Environment
