@@ -1,154 +1,358 @@
 
 # CIFAR-10 Image Classification
 
-A classical Computer Vision and Machine Learning project using Dense RootSIFT, Spatial Pyramid Bag of Visual Words (BoVW), and Support Vector Machines (SVM).
+A Computer Vision and Deep Learning university project comparing traditional image classification with modern deep learning techniques.
+
+**Developed by Karim Mohamed Hassan**
 
 ## Project Overview
 
-The system classifies images into the 10 CIFAR-10 categories without using deep learning.
+This project aims to classify CIFAR-10 images using two different approaches:
 
-The project includes an interactive Streamlit interface for image classification, feature visualization, and performance evaluation.
+- Dense RootSIFT + Spatial Bag of Visual Words + Linear SVM.
+- Convolutional Neural Network (CNN).
 
-## System Pipeline
-
-1. CIFAR-10 Dataset
-2. Image Preprocessing
-   - Resizing to 128 x 128
-   - Grayscale conversion
-   - CLAHE contrast enhancement
-3. Dense RootSIFT Feature Extraction
-4. MiniBatch K-Means Clustering
-5. Spatial Pyramid Bag of Visual Words
-6. Linear SVM Classification
-7. Performance Evaluation
-8. Streamlit GUI
+The project also provides an interactive Streamlit application for image classification, feature visualization, and model performance comparison.
 
 ## Dataset
 
-- Total images: 60,000
-- Original image size: 32 x 32 RGB
-- Training images: 48,000
-- Validation images: 2,000
-- Independent final testing images: 8,000
-- Previously evaluated test images: 2,000
+The CIFAR-10 dataset contains:
 
-Download the Python version of CIFAR-10:
+- 60,000 RGB images
+- Image size: 32 × 32 pixels
+- 50,000 official training images
+- 10,000 official testing images
+- 10 image categories
+
+### Classes
+
+| Index | Class |
+|---|---|
+| 0 | Airplane |
+| 1 | Automobile |
+| 2 | Bird |
+| 3 | Cat |
+| 4 | Deer |
+| 5 | Dog |
+| 6 | Frog |
+| 7 | Horse |
+| 8 | Ship |
+| 9 | Truck |
+
+Both final models were evaluated using the same independent 8,000 testing images, with 800 images per class.
+
+Dataset source:
 
 https://www.cs.toronto.edu/~kriz/cifar.html
 
-Extract the dataset into:
+## Method 1: Traditional Computer Vision
 
-dataset/cifar-10-batches-py/
+### Image Preprocessing
 
-## Model Configuration
+- Image resizing to 128 × 128.
+- Grayscale conversion.
+- Contrast enhancement using CLAHE.
+
+### Feature Extraction
+
+- Traditional SIFT.
+- Dense SIFT.
+- RootSIFT descriptors.
+- 128-dimensional feature descriptors.
+
+### SIFT Visualization
+
+![SIFT Keypoints](results/sift_keypoints.png)
+
+### Bag of Visual Words
+
+K-means clustering is used to construct a visual vocabulary.
+
+- Vocabulary size: 500 visual words.
+- Spatial regions: 5.
+- Final feature vector: 2500 dimensions.
+
+### Classification
+
+Linear Support Vector Machine (SVM).
+
+- Training images: 48,000
+- C parameter: 2
+- Independent testing images: 8,000
+- Final accuracy: 54.09%
+
+## Method 2: Convolutional Neural Network
+
+A custom CNN was implemented using PyTorch to improve classification performance.
+
+Unlike the traditional approach, the CNN learns features directly from RGB images.
+
+### CNN Preprocessing
+
+- RGB image representation.
+- Tensor conversion.
+- Image normalization.
+- Random cropping.
+- Random horizontal flipping.
+
+### CNN Architecture
+
+| Layer | Output Shape |
+|---|---|
+| Input Image | 3 × 32 × 32 |
+| Conv + BatchNorm + ReLU + MaxPool | 32 × 16 × 16 |
+| Conv + BatchNorm + ReLU + MaxPool | 64 × 8 × 8 |
+| Two Convolutions + BatchNorm + ReLU + MaxPool | 128 × 4 × 4 |
+| Flatten | 2048 |
+| Fully Connected + ReLU + Dropout | 256 |
+| Output Logits | 10 |
+
+### CNN Training Configuration
 
 | Parameter | Value |
 |---|---|
-| Feature Extraction | Dense RootSIFT |
-| Descriptor Dimensions | 128 |
-| Visual Words | 500 |
-| Spatial Regions | 5 |
-| Feature Vector Size | 2500 |
-| Classifier | Linear SVM |
-| C | 2 |
+| Framework | PyTorch |
+| Training Images | 48,000 |
+| Validation Images | 2,000 |
+| Testing Images | 8,000 |
+| Epochs | 15 |
+| Batch Size | 128 |
+| Initial Learning Rate | 0.001 |
+| Optimizer | AdamW |
+| Loss Function | Cross Entropy |
+| Dropout | 0.4 |
+| Learning Rate Scheduler | Cosine Annealing |
+| Training Device | CPU |
+| Training Time | 24.30 Minutes |
+| Best Validation Accuracy | 83.80% |
+
+The best CNN model is saved automatically based on validation accuracy.
+
+The independent final testing images are not used during CNN training or model selection.
 
 ## Final Results
 
-| Metric | Result |
-|---|---|
-| Testing Accuracy | 54.09% |
-| Validation Accuracy | 54.40% |
-| Macro Precision | 53.17% |
-| Macro Recall | 54.09% |
-| Macro F1-score | 53.16% |
-| Correct Predictions | 4327 |
-| Incorrect Predictions | 3673 |
+Both models were evaluated using the same independent test dataset containing 8,000 images.
 
-## Model Development
+Precision, Recall and F1-score are macro-averaged.
 
-| Experiment | Accuracy | Evaluation |
-|---|---|---|
-| Traditional SIFT + BoVW | 32.70% | Test |
-| Hyperparameter Tuning | 34.15% | Test |
-| Spatial Pyramid BoVW | 35.45% | Validation |
-| Dense RootSIFT | 53.80% | Validation |
-| Full Training Model | 54.40% | Validation |
-| Final Model | 54.09% | Independent Test |
+| Metric | Dense RootSIFT + BoVW + SVM | CNN |
+|---|---:|---:|
+| Accuracy | 54.09% | **82.47%** |
+| Precision | 53.17% | **82.36%** |
+| Recall | 54.09% | **82.48%** |
+| F1-score | 53.16% | **82.38%** |
+| Correct Predictions | 4327 | **6598** |
+| Incorrect Predictions | 3673 | **1402** |
+| Testing Images | 8000 | 8000 |
 
-The experiments used different evaluation subsets, so the scores are not directly comparable.
+The CNN improved classification accuracy by 28.39 percentage points and correctly classified 2,271 additional images.
 
-## Confusion Matrix
+## Model Accuracy Comparison
 
-![Confusion Matrix](results/final/confusion_matrix.png)
+![Model Comparison](results/cnn/model_comparison.png)
 
-## Accuracy Per Class
+## Traditional Model Results
 
-![Class Accuracy](results/final/class_accuracy.png)
+### Confusion Matrix
 
-## Image Preprocessing
+![SVM Confusion Matrix](results/final/confusion_matrix.png)
 
-![Preprocessing](results/preprocessing_comparison.png)
+### Accuracy Per Class
 
-## Traditional SIFT Features
+![SVM Class Accuracy](results/final/class_accuracy.png)
 
-![SIFT Features](results/sift_keypoints.png)
+## CNN Results
 
-## Technologies
+### Confusion Matrix
+
+![CNN Confusion Matrix](results/cnn/confusion_matrix.png)
+
+### Accuracy Per Class
+
+![CNN Class Accuracy](results/cnn/class_accuracy.png)
+
+### Training and Validation Accuracy
+
+![Accuracy Curve](results/cnn/accuracy_curve.png)
+
+### Training and Validation Loss
+
+![Loss Curve](results/cnn/loss_curve.png)
+
+### Classification Reports
+
+- [SIFT + SVM Report](results/final/final_report.txt)
+- [CNN Report](results/cnn/cnn_report.txt)
+
+## Interactive Application
+
+The project includes a Streamlit graphical user interface.
+
+### Application Features
+
+- Select images from the CIFAR-10 test dataset.
+- Upload custom images.
+- Traditional SIFT keypoint visualization.
+- Dense SIFT keypoint visualization.
+- Image preprocessing visualization.
+- Spatial BoVW histogram visualization.
+- SIFT + SVM classification.
+- CNN classification.
+- Side-by-side model comparison.
+- CNN softmax confidence scores.
+- Classification performance metrics.
+- Confusion matrices.
+- Accuracy and loss curves.
+
+## Technologies Used
 
 - Python
 - OpenCV
 - NumPy
 - Scikit-learn
+- PyTorch
+- Torchvision
 - Matplotlib
 - Seaborn
-- Joblib
 - Streamlit
+- Joblib
+- Pillow
+- Git and GitHub
+
+## Project Structure
+
+```text
+CIFAR10_Project/
+├── app.py
+├── load_dataset.py
+├── preprocessing.py
+├── sift_features.py
+├── dense_sift.py
+├── bovw.py
+├── spatial_bovw.py
+├── train_svm.py
+├── improve_model.py
+├── evaluate.py
+├── full_training.py
+├── final_test.py
+├── cnn_training.py
+├── cnn_evaluation.py
+├── models/
+│   ├── dense_kmeans.pkl
+│   ├── full_svm.pkl
+│   └── cnn_model.pth
+├── results/
+│   ├── final/
+│   └── cnn/
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## Installation
 
-Install the required libraries:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/KarimAbdelazeem/CIFAR10-SIFT-BoVW-SVM.git
+cd CIFAR10-SIFT-BoVW-SVM
+```
+
+### 2. Create a Virtual Environment
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Required Libraries
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Download and extract the CIFAR-10 dataset as described above.
+The original project environment uses Windows, Python 3.14 and PyTorch CPU. Other environments may require compatible package versions.
 
-## Run the Application
+### 4. Download the Dataset
+
+Download the CIFAR-10 Python version from:
+
+https://www.cs.toronto.edu/~kriz/cifar.html
+
+Extract the dataset into the following directory:
+
+```text
+dataset/
+└── cifar-10-batches-py/
+    ├── batches.meta
+    ├── data_batch_1
+    ├── data_batch_2
+    ├── data_batch_3
+    ├── data_batch_4
+    ├── data_batch_5
+    └── test_batch
+```
+
+## Running the Project
+
+### Run the Interactive Application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open:
+### Evaluate the Traditional Model
 
-http://localhost:8501
+```bash
+python final_test.py
+```
 
-## GUI Features
+### Train the CNN Model
 
-- Image upload
-- CIFAR-10 test image selection
-- Traditional and Dense SIFT visualization
-- Spatial BoVW histograms
-- Actual and predicted classes
-- Confusion matrix
-- Classification report
+```bash
+python cnn_training.py
+```
 
-Traditional SIFT is available for visualization.
-The final classifier uses Dense RootSIFT.
+CNN retraining is optional because the trained model is included in the repository. Retraining replaces the saved CNN checkpoint and training history.
+
+### Evaluate the CNN Model
+
+```bash
+python cnn_evaluation.py
+```
+
+CNN evaluation uses the same saved test indices as the traditional model. Run the traditional model evaluation first if its saved predictions are missing.
 
 ## Limitations
 
-The low resolution of CIFAR-10 images and the limitations of classical grayscale local features reduce classification performance, particularly for visually similar animal categories.
+- The classifiers support only the ten CIFAR-10 categories.
+- External images may produce inaccurate predictions.
+- Low image resolution can affect classification performance.
+- Similar object categories can be difficult to distinguish.
+- CNN confidence scores are not calibrated probabilities.
+
+## Future Improvements
+
+- Deeper CNN architectures.
+- Transfer learning using ResNet.
+- Advanced data augmentation.
+- Hyperparameter optimization.
+- Probability calibration.
+- Improved classification of visually similar categories.
+
+## Conclusion
+
+This project demonstrates the difference between traditional computer vision and deep learning approaches.
+
+The traditional Dense RootSIFT + Spatial BoVW + SVM model achieved a final accuracy of 54.09%.
+
+The CNN achieved a final accuracy of 82.47%, representing an improvement of 28.39 percentage points on the same independent testing dataset.
+
+The results demonstrate the effectiveness of CNN-based automatic feature learning for CIFAR-10 image classification.
 
 ## Author
 
-Karim Mohamed Hassan
+- Karim Mohamed Hassan
 
-Electronics and Communication Engineering
-
-Arab Academy for Science, Technology and Maritime Transport (AASTMT)
-
-## Purpose
-
-Academic Computer Vision and Machine Learning Project.
+University Computer Vision Project
